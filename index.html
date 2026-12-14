@@ -4,6 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Reflection Check-In</title>
+  <meta name="description" content="A weekly self-reflection tool where students rate five life skills, write a short reflection, and track their growth over time.">
+
+  <!-- Link preview (shown when the link is pasted in email, Slack, LinkedIn) -->
+  <meta property="og:title" content="Reflection Check-In">
+  <meta property="og:description" content="Students rate five life skills, reflect, and watch their growth over time.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gnaneshpopur1.github.io/reflection-checkin/">
+  <meta property="og:image" content="https://gnaneshpopur1.github.io/reflection-checkin/screenshot.png">
+  <meta name="theme-color" content="#0b3d26">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
@@ -16,9 +27,9 @@
       <h1>How did you grow this week?</h1>
       <p class="lead">Rate yourself on five life skills, write a quick reflection, and watch your growth over time.</p>
     </div>
-    <!-- Simple drawing: a plant growing up a growth scale -->
+    <!-- Simple drawing: a plant growing out of rising bars -->
     <svg class="hero-art" viewBox="0 0 200 200" aria-hidden="true">
-      <rect x="20" y="150" width="160" height="12" rx="6" fill="#0a3d27"/>
+      <rect x="20" y="150" width="160" height="12" rx="6" fill="#06281a"/>
       <rect x="40" y="118" width="24" height="32" rx="5" fill="#ffc83d" opacity=".45"/>
       <rect x="74" y="92" width="24" height="58" rx="5" fill="#ffc83d" opacity=".65"/>
       <rect x="108" y="66" width="24" height="84" rx="5" fill="#ffc83d" opacity=".85"/>
@@ -35,56 +46,13 @@
   <form id="checkin-form" class="card" novalidate>
     <div class="card-head">
       <h2>This week's check-in</h2>
-      <span id="progress" class="pill">0 of 5 rated</span>
+      <span id="progress" class="pill">0 rated</span>
     </div>
     <p class="scale">Tap a level for each skill. Tap it again to clear.</p>
 
-    <!-- Each skill gets a 4-step meter. script.js builds the four buttons
-         inside each .meter. Tap a step to rate; tap it again to clear. -->
-    <div class="skill" data-skill="teamwork">
-      <div class="skill-info">
-        <h3 id="teamwork-label">Teamwork</h3>
-        <p>Working well with others</p>
-      </div>
-      <div class="meter" role="group" aria-labelledby="teamwork-label"></div>
-      <p class="level-text" aria-live="polite">Not rated yet</p>
-    </div>
-
-    <div class="skill" data-skill="communication">
-      <div class="skill-info">
-        <h3 id="communication-label">Communication</h3>
-        <p>Sharing ideas clearly</p>
-      </div>
-      <div class="meter" role="group" aria-labelledby="communication-label"></div>
-      <p class="level-text" aria-live="polite">Not rated yet</p>
-    </div>
-
-    <div class="skill" data-skill="perseverance">
-      <div class="skill-info">
-        <h3 id="perseverance-label">Perseverance</h3>
-        <p>Sticking with hard things</p>
-      </div>
-      <div class="meter" role="group" aria-labelledby="perseverance-label"></div>
-      <p class="level-text" aria-live="polite">Not rated yet</p>
-    </div>
-
-    <div class="skill" data-skill="curiosity">
-      <div class="skill-info">
-        <h3 id="curiosity-label">Curiosity</h3>
-        <p>Asking questions, exploring</p>
-      </div>
-      <div class="meter" role="group" aria-labelledby="curiosity-label"></div>
-      <p class="level-text" aria-live="polite">Not rated yet</p>
-    </div>
-
-    <div class="skill" data-skill="time-management">
-      <div class="skill-info">
-        <h3 id="time-management-label">Time Management</h3>
-        <p>Planning and meeting deadlines</p>
-      </div>
-      <div class="meter" role="group" aria-labelledby="time-management-label"></div>
-      <p class="level-text" aria-live="polite">Not rated yet</p>
-    </div>
+    <!-- script.js fills this with one rating meter per skill,
+         using the SKILLS list, so skills are defined in one place only. -->
+    <div id="skills"></div>
 
     <label for="reflection">Reflection</label>
     <textarea id="reflection" rows="4" maxlength="1000" placeholder="What did you do this week that shows growth?"></textarea>
@@ -99,13 +67,26 @@
   <!-- ---------- Results appear here after submitting ---------- -->
   <section id="results" class="card results" hidden></section>
 
+  <!-- ---------- Growth over time ---------- -->
+  <section class="card">
+    <h2>Your growth</h2>
+    <p class="muted" id="chart-note">Submit two check-ins to see your growth chart.</p>
+    <div id="chart-wrap" hidden>
+      <div id="legend" class="legend"></div>
+      <div class="chart-box">
+        <svg id="chart" role="img" aria-label="Line chart of your skill scores across check-ins"></svg>
+        <div id="tooltip" class="tooltip" hidden></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ---------- Past check-ins ---------- -->
   <section class="card">
     <div class="card-head">
       <h2>Your history</h2>
-      <button type="button" class="ghost" id="clear-history">Clear history</button>
+      <button type="button" class="ghost" id="clear-history">Clear all</button>
     </div>
-    <div id="history"><p class="muted">No check-ins yet. Your past check-ins will show up here.</p></div>
+    <div id="history"></div>
   </section>
 </main>
 
