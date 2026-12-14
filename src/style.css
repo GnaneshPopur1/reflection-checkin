@@ -1,0 +1,185 @@
+/* ---------- Colors (light and dark mode) ---------- */
+:root {
+    color-scheme: dark;        /* always use the dark colors below */
+    --bg: light-dark(#f4f6f2, #0b100d);
+    --card: light-dark(#ffffff, #151c18);
+    --ink: light-dark(#14201a, #edf3ef);
+    --muted: light-dark(#5a675f, #9fb0a6);
+    --line: light-dark(#dfe5e0, #2c3832);
+    --green: #0b3d26;          /* main brand color */
+    --green-soft: light-dark(#e3f1e8, #1f3a2c);
+    --sun: #ffc83d;            /* accent */
+    --red: light-dark(#c62828, #ff6b6b);
+    /* one color per skill, used for the result bars */
+    --teamwork: #2f7de1;
+    --communication: #f2722c;
+    --perseverance: #12a37f;
+    --curiosity: #7a5cf0;
+    --time-management: #e0a100;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+h1, h2, legend { font-family: Outfit, Inter, system-ui, sans-serif; }
+
+/* ---------- Header ---------- */
+.hero { background: var(--green); color: #fff; padding: 36px 16px 72px; }
+.hero-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 170px;
+    gap: 20px;
+    align-items: center;
+}
+.tag {
+    display: inline-block;
+    margin: 0 0 10px;
+    background: var(--sun);
+    color: #14201a;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 3px 12px;
+    border-radius: 99px;
+}
+.hero h1 { margin: 0 0 10px; font-size: clamp(32px, 6vw, 46px); line-height: 1.05; }
+.lead { margin: 0; font-size: 17px; color: #d8eee0; max-width: 46ch; }
+.hero-art { width: 100%; height: auto; }
+@media (max-width: 560px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-art { display: none; }
+}
+
+/* ---------- Layout and cards ---------- */
+main { max-width: 760px; margin: -48px auto 0; padding: 0 16px 32px; }
+.card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: clamp(18px, 4vw, 28px);
+    margin-bottom: 20px;
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.07);
+}
+.card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+h2 { margin: 0; font-size: 24px; }
+.pill {
+    background: var(--green-soft);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 99px;
+}
+.scale { color: var(--muted); font-size: 14px; margin: 6px 0 8px; }
+.muted { color: var(--muted); font-size: 14px; }
+
+/* ---------- Skill rating meters ---------- */
+.skill {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    grid-template-areas: "info meter" "info level";
+    gap: 6px 20px;
+    align-items: center;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+}
+.skill-info { grid-area: info; }
+.skill-info h3 { margin: 0; font-family: Outfit, Inter, sans-serif; font-size: 19px; }
+.skill-info p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+.meter { grid-area: meter; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.level-text { grid-area: level; margin: 0; font-size: 14px; font-weight: 600; color: var(--muted); }
+.skill.rated .level-text { color: var(--ink); }
+@media (max-width: 600px) {
+    .skill { grid-template-columns: 1fr; grid-template-areas: "info" "meter" "level"; }
+}
+
+/* each step of the meter is a real button */
+.step {
+    position: relative;
+    min-height: 52px;
+    padding: 0;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--muted);
+    font-family: Outfit, sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    transition: background .15s, border-color .15s, color .15s, transform .1s;
+}
+.step:first-child { border-radius: 14px 6px 6px 14px; }
+.step:last-child { border-radius: 6px 14px 14px 6px; }
+.step:hover { border-color: var(--c); color: var(--ink); }
+.step:active { transform: scale(.96); }
+/* steps up to the chosen level fill with the skill's color */
+.step.filled { background: var(--c); border-color: var(--c); color: #fff; }
+/* lower steps are a lighter tint so the meter "grows" toward the pick */
+.step.filled:not(.current) { background: color-mix(in srgb, var(--c) 30%, var(--card)); border-color: transparent; color: var(--ink); }
+.step.current { box-shadow: 0 4px 12px color-mix(in srgb, var(--c) 40%, transparent); }
+.skill.missing .step { border-color: var(--red); }
+
+/* ---------- Text inputs ---------- */
+form > label[for] { display: block; font-weight: 600; margin: 18px 0 6px; }
+textarea, input[type="text"] {
+    width: 100%;
+    font: inherit;
+    font-size: 16px;
+    color: var(--ink);
+    padding: 12px;
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+}
+textarea:focus, input[type="text"]:focus { outline: none; border-color: var(--green); }
+
+/* ---------- Buttons ---------- */
+button { font: inherit; font-weight: 600; cursor: pointer; border-radius: 12px; min-height: 48px; padding: 0 22px; }
+button:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.primary { background: var(--green); color: #fff; border: 0; width: 100%; font-size: 17px; margin-top: 6px; }
+.primary:hover { background: #0f5132; }
+.ghost { width: auto; margin: 0; background: transparent; color: var(--muted); border: 2px solid var(--line); min-height: 40px; padding: 0 14px; font-size: 14px; }
+.ghost:hover { color: var(--ink); border-color: var(--muted); }
+.error { color: var(--red); font-weight: 600; min-height: 1.5em; margin: 12px 0 4px; }
+
+/* ---------- Results ---------- */
+.results { border-top: 6px solid var(--sun); animation: pop .35s ease-out; }
+@keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.highlights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0 20px; }
+.highlight { background: var(--green-soft); border-radius: 12px; padding: 12px; }
+.highlight span { display: block; font-size: 13px; color: var(--muted); }
+.highlight b { font-family: Outfit, sans-serif; font-size: 20px; line-height: 1.2; }
+@media (max-width: 520px) { .highlights { grid-template-columns: 1fr; } }
+.skill-row { display: grid; grid-template-columns: 150px 1fr 28px 70px; gap: 10px; align-items: center; margin: 10px 0; font-size: 15px; }
+.bar-track { height: 14px; background: var(--line); border-radius: 7px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 7px; }
+.change-up { color: #12a37f; font-weight: 600; font-size: 14px; }
+.change-down { color: var(--red); font-weight: 600; font-size: 14px; }
+@media (max-width: 420px) { .skill-row { grid-template-columns: 1fr 24px 60px; } .skill-row .bar-track { grid-column: 1 / -1; grid-row: 2; } }
+.goal { background: var(--bg); border-left: 4px solid var(--sun); padding: 10px 14px; border-radius: 0 10px 10px 0; }
+.copy-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+.copy-row .primary { width: auto; margin: 0; }
+
+/* ---------- History ---------- */
+#history { margin-top: 8px; }
+.history-item { display: grid; grid-template-columns: 56px 1fr; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
+.history-item:first-child { border-top: 0; }
+.avg-badge {
+    width: 56px; height: 56px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--green-soft);
+    font-family: Outfit, sans-serif; font-weight: 700; font-size: 20px;
+}
+.history-item p { margin: 4px 0 0; }
+
+footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 16px 32px; }
+
+/* Turn off motion for people who prefer less animation */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}

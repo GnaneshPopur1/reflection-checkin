@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reflection Check-In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <p class="tag">Weekly skills reflection</p>
+      <h1>How did you grow this week?</h1>
+      <p class="lead">Rate yourself on five life skills, write a quick reflection, and watch your growth over time.</p>
+    </div>
+    <!-- Simple drawing: a plant growing up a growth scale -->
+    <svg class="hero-art" viewBox="0 0 200 200" aria-hidden="true">
+      <rect x="20" y="150" width="160" height="12" rx="6" fill="#0a3d27"/>
+      <rect x="40" y="118" width="24" height="32" rx="5" fill="#ffc83d" opacity=".45"/>
+      <rect x="74" y="92" width="24" height="58" rx="5" fill="#ffc83d" opacity=".65"/>
+      <rect x="108" y="66" width="24" height="84" rx="5" fill="#ffc83d" opacity=".85"/>
+      <rect x="142" y="40" width="24" height="110" rx="5" fill="#ffc83d"/>
+      <path d="M154 40 C154 26 154 18 154 10" stroke="#e8f5ec" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M154 22 C140 14 132 18 128 26 C140 30 148 28 154 22Z" fill="#7fd6a0"/>
+      <path d="M154 16 C166 6 176 8 180 16 C170 22 162 22 154 16Z" fill="#a8e6bd"/>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <!-- ---------- The check-in form ---------- -->
+  <form id="checkin-form" class="card" novalidate>
+    <div class="card-head">
+      <h2>This week's check-in</h2>
+      <span id="progress" class="pill">0 of 5 rated</span>
+    </div>
+    <p class="scale">Tap a level for each skill. Tap it again to clear.</p>
+
+    <!-- Each skill gets a 4-step meter. script.js builds the four buttons
+         inside each .meter. Tap a step to rate; tap it again to clear. -->
+    <div class="skill" data-skill="teamwork">
+      <div class="skill-info">
+        <h3 id="teamwork-label">Teamwork</h3>
+        <p>Working well with others</p>
+      </div>
+      <div class="meter" role="group" aria-labelledby="teamwork-label"></div>
+      <p class="level-text" aria-live="polite">Not rated yet</p>
+    </div>
+
+    <div class="skill" data-skill="communication">
+      <div class="skill-info">
+        <h3 id="communication-label">Communication</h3>
+        <p>Sharing ideas clearly</p>
+      </div>
+      <div class="meter" role="group" aria-labelledby="communication-label"></div>
+      <p class="level-text" aria-live="polite">Not rated yet</p>
+    </div>
+
+    <div class="skill" data-skill="perseverance">
+      <div class="skill-info">
+        <h3 id="perseverance-label">Perseverance</h3>
+        <p>Sticking with hard things</p>
+      </div>
+      <div class="meter" role="group" aria-labelledby="perseverance-label"></div>
+      <p class="level-text" aria-live="polite">Not rated yet</p>
+    </div>
+
+    <div class="skill" data-skill="curiosity">
+      <div class="skill-info">
+        <h3 id="curiosity-label">Curiosity</h3>
+        <p>Asking questions, exploring</p>
+      </div>
+      <div class="meter" role="group" aria-labelledby="curiosity-label"></div>
+      <p class="level-text" aria-live="polite">Not rated yet</p>
+    </div>
+
+    <div class="skill" data-skill="time-management">
+      <div class="skill-info">
+        <h3 id="time-management-label">Time Management</h3>
+        <p>Planning and meeting deadlines</p>
+      </div>
+      <div class="meter" role="group" aria-labelledby="time-management-label"></div>
+      <p class="level-text" aria-live="polite">Not rated yet</p>
+    </div>
+
+    <label for="reflection">Reflection</label>
+    <textarea id="reflection" rows="4" maxlength="1000" placeholder="What did you do this week that shows growth?"></textarea>
+
+    <label for="goal">Your goal for next time</label>
+    <input type="text" id="goal" maxlength="200" placeholder="e.g. Start my project two days early">
+
+    <p id="form-error" class="error" aria-live="polite"></p>
+    <button type="submit" class="primary">Submit check-in</button>
+  </form>
+
+  <!-- ---------- Results appear here after submitting ---------- -->
+  <section id="results" class="card results" hidden></section>
+
+  <!-- ---------- Past check-ins ---------- -->
+  <section class="card">
+    <div class="card-head">
+      <h2>Your history</h2>
+      <button type="button" class="ghost" id="clear-history">Clear history</button>
+    </div>
+    <div id="history"><p class="muted">No check-ins yet. Your past check-ins will show up here.</p></div>
+  </section>
+</main>
+
+<footer>Your check-ins are saved only in this browser.</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

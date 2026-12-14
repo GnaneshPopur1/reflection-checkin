@@ -1,7 +1,6 @@
 # Reflection Check-In
 
-A quick self-reflection tool for middle and high school students to rate
-their growth in key human skills and see how they're improving over time.
+A simple web app where students rate themselves on key life skills, write a short reflection, and track their growth over time. Built with HTML, CSS and JavaScript with AI-assisted development.
 
 ## Who it's for
 Students in grades 6–12, and teachers who want a simple way for students
